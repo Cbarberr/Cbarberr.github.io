@@ -11,7 +11,7 @@ const PERFIL = {
   github: "https://github.com/Cbarberr",
   linkedin: "https://www.linkedin.com/in/carlosbarber/", // <- ex.: https://www.linkedin.com/in/o-teu-perfil
   email: "Carlosnhanga35@gmail.com", // <- ex.: nome@email.com
-  cv: "assets\CV_Carlos_Barber_v2.pdf", // <- ex.: assets/cv.pdf
+  cv: "assets/CV_Carlos_Barber_v2.pdf", // <- ex.: assets/cv.pdf
 };
 
 // Categorias = cor no gráfico (no máximo 3, para serem distinguíveis por todos)
