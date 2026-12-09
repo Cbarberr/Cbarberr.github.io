@@ -3,15 +3,15 @@
 // ============================================================
 
 const PERFIL = {
-  nome: "Cbarberr",                       // <- põe aqui o teu nome
+  nome: "Carlos Nhanga De Assis Barber", // <- põe aqui o teu nome
   papel: "Data Analyst · Business Intelligence",
   local: "Luanda, Angola",
   resumo:
     "Transformo dados brutos em decisões: SQL para limpar e modelar, Python para analisar, Power BI para contar a história. Foco em problemas reais de Angola: retalho, economia e censo.",
   github: "https://github.com/Cbarberr",
-  linkedin: "",                           // <- ex.: https://www.linkedin.com/in/o-teu-perfil
-  email: "",                              // <- ex.: nome@email.com
-  cv: "",                                 // <- ex.: assets/cv.pdf
+  linkedin: "https://www.linkedin.com/in/carlosbarber/", // <- ex.: https://www.linkedin.com/in/o-teu-perfil
+  email: "Carlosnhanga35@gmail.com", // <- ex.: nome@email.com
+  cv: "assets\CV_Carlos_Barber_v2.pdf", // <- ex.: assets/cv.pdf
 };
 
 // Categorias = cor no gráfico (no máximo 3, para serem distinguíveis por todos)
@@ -30,11 +30,25 @@ const PROJECTOS = [
     pergunta: "Porque é que algumas lojas vendem muito, mas lucram pouco?",
     dominio: "negocio",
     stack: ["SQL", "Python", "Power BI"],
-    sql: 711, codigo: 2967, registos: 1100000, registosLabel: "1,1 M linhas de venda",
+    sql: 711,
+    codigo: 2967,
+    registos: 1100000,
+    registosLabel: "1,1 M linhas de venda",
     dados: "Sintéticos (ERP de 10 supermercados, 2024–2025)",
     kpis: [
-      { valor: 34.8, sufixo: "%", prefixo: "+", label: "vendas em Viana", casas: 1 },
-      { valor: -6.1, sufixo: " M Kz", label: "resultado operacional", casas: 1 },
+      {
+        valor: 34.8,
+        sufixo: "%",
+        prefixo: "+",
+        label: "vendas em Viana",
+        casas: 1,
+      },
+      {
+        valor: -6.1,
+        sufixo: " M Kz",
+        label: "resultado operacional",
+        casas: 1,
+      },
       { valor: 39, label: "medidas DAX" },
     ],
     insights: [
@@ -52,11 +66,23 @@ const PROJECTOS = [
     pergunta: "Até que ponto a economia angolana depende do petróleo?",
     dominio: "angola",
     stack: ["SQL", "Python", "API", "Power BI"],
-    sql: 595, codigo: 2011, registos: 10800, registosLabel: "30 indicadores · 10 países · 1990–2025",
+    sql: 595,
+    codigo: 2011,
+    registos: 10800,
+    registosLabel: "30 indicadores · 10 países · 1990–2025",
     dados: "Reais: World Bank API (WDI, IDS) e Pink Sheet",
     kpis: [
-      { valor: 91.5, sufixo: "%", label: "exportações = combustíveis", casas: 1 },
-      { valor: 92, sufixo: "%", label: "das exportações explicadas pelo Brent" },
+      {
+        valor: 91.5,
+        sufixo: "%",
+        label: "exportações = combustíveis",
+        casas: 1,
+      },
+      {
+        valor: 92,
+        sufixo: "%",
+        label: "das exportações explicadas pelo Brent",
+      },
       { valor: 43, label: "medidas DAX" },
     ],
     insights: [
@@ -74,10 +100,18 @@ const PROJECTOS = [
     pergunta: "Onde investir primeiro em água, energia e escolas?",
     dominio: "angola",
     stack: ["SQL", "Python", "Power BI"],
-    sql: 839, codigo: 1901, registos: 121251, registosLabel: "121 251 valores do Censo 2024",
+    sql: 839,
+    codigo: 1901,
+    registos: 121251,
+    registosLabel: "121 251 valores do Censo 2024",
     dados: "Reais: INE Angola, Censo 2024 (20 ficheiros Excel)",
     kpis: [
-      { valor: 55.1, sufixo: "%", label: "agregados sem electricidade", casas: 1 },
+      {
+        valor: 55.1,
+        sufixo: "%",
+        label: "agregados sem electricidade",
+        casas: 1,
+      },
       { valor: 62, label: "municípios prioridade máxima" },
       { valor: 0.8, label: "R² alfabetização × electricidade", casas: 2 },
     ],
@@ -93,10 +127,14 @@ const PROJECTOS = [
   {
     id: "biblioteca",
     titulo: "Book Loan Management System",
-    pergunta: "Como garantir as regras de uma biblioteca na própria base de dados?",
+    pergunta:
+      "Como garantir as regras de uma biblioteca na própria base de dados?",
     dominio: "sistemas",
     stack: ["T-SQL", "Python", "Testes"],
-    sql: 637, codigo: 1670, registos: null, registosLabel: "Dados de demonstração",
+    sql: 637,
+    codigo: 1670,
+    registos: null,
+    registosLabel: "Dados de demonstração",
     dados: "Aplicação desktop (Tkinter) sobre SQL Server",
     kpis: [
       { valor: 14, label: "dias de prazo padrão" },
@@ -118,7 +156,10 @@ const PROJECTOS = [
     pergunta: "Como impedir que uma vaga tenha dois carros ao mesmo tempo?",
     dominio: "sistemas",
     stack: ["T-SQL", "Node.js", "JavaScript", "Testes"],
-    sql: 694, codigo: 1670, registos: null, registosLabel: "Dados de demonstração",
+    sql: 694,
+    codigo: 1670,
+    registos: null,
+    registosLabel: "Dados de demonstração",
     dados: "Aplicação web (Express + SSE) sobre SQL Server",
     kpis: [
       { valor: 15, sufixo: " min", label: "de tolerância" },
