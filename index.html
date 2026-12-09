@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio · Data Analyst</title>
+  <meta name="description" content="Portfólio de análise de dados: SQL, Python e Power BI aplicados a problemas reais de Angola.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Arranque: "a ligar à fonte de dados" -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <div class="boot-bar"><span id="boot-fill"></span></div>
+    <p class="boot-skip">clica ou carrega numa tecla para saltar</p>
+  </div>
+
+  <!-- Barra de progresso da "query" (scroll) -->
+  <div id="query-progress" aria-hidden="true">
+    <span id="qp-fill"></span>
+    <code id="qp-label">0 linhas lidas</code>
+  </div>
+
+  <header class="nav">
+    <a href="#inicio" class="logo mono">&gt;_ <span id="nav-name"></span></a>
+    <nav>
+      <a href="#projectos"><span class="mono">01</span> Projectos</a>
+      <a href="#competencias"><span class="mono">02</span> Competências</a>
+      <a href="#pipeline"><span class="mono">03</span> Pipeline</a>
+      <a href="#contacto"><span class="mono">04</span> Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO: k-means a encontrar padrões no ruído -->
+    <section id="inicio" class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-hud mono" aria-hidden="true">
+        <span id="km-status">k-means · k=4 · iter 0</span>
+        <span id="km-cursor">x: — y: —</span>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow mono"><span class="dot-live"></span> dataset carregado · <span id="hero-local"></span></p>
+        <h1 id="hero-name" data-decode></h1>
+        <p class="hero-role mono" id="hero-role" data-decode></p>
+        <pre class="sql mono" id="hero-sql" aria-label="SELECT insight FROM dados WHERE ruído = 0"></pre>
+        <p class="hero-summary" id="hero-summary"></p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projectos">Explorar o dashboard ↓</a>
+          <a class="btn" id="hero-github" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="kpi-row" id="kpis">
+        <div class="kpi"><span class="kpi-value mono" data-count="5">0</span><span class="kpi-label">projectos publicados</span></div>
+        <div class="kpi"><span class="kpi-value mono" data-count="1.23" data-decimals="2" data-suffix=" M">0</span><span class="kpi-label">registos analisados</span></div>
+        <div class="kpi"><span class="kpi-value mono" data-count="121">0</span><span class="kpi-label">medidas DAX escritas</span></div>
+        <div class="kpi"><span class="kpi-value mono" data-count="3476" data-sep>0</span><span class="kpi-label">linhas de SQL</span></div>
+      </div>
+    </section>
+
+    <!-- PROJECTOS: cada ponto do gráfico é um projecto -->
+    <section id="projectos" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">01 · SELECT * FROM projectos</p>
+        <h2 data-decode>Cada ponto é um projecto</h2>
+        <p class="lede">Filtra como num dashboard. Passa o rato para ver o resumo, clica para fazer <em>drill-down</em>.</p>
+      </div>
+
+      <div class="dash">
+        <div class="dash-toolbar">
+          <div class="slicer" role="group" aria-label="Filtrar por tecnologia" id="slicer"></div>
+          <button class="btn small ghost" id="toggle-table" aria-pressed="false">Ver como tabela</button>
+        </div>
+        <div class="dash-body">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Linhas de SQL × linhas de código</h3>
+              <p class="muted small">Tamanho do ponto = volume de dados analisado</p>
+            </div>
+            <div id="legend" class="legend"></div>
+            <div id="scatter" class="scatter"></div>
+            <div id="project-table" class="table-wrap" hidden></div>
+          </div>
+          <aside class="drill" id="drill" aria-live="polite">
+            <div class="drill-empty">
+              <p class="mono muted">-- nenhum ponto seleccionado</p>
+              <p class="muted">Clica num ponto do gráfico para abrir o projecto.</p>
+              <div class="scan-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS: heatmap competências × projectos -->
+    <section id="competencias" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">02 · PIVOT competências BY projecto</p>
+        <h2 data-decode>Onde usei cada competência</h2>
+        <p class="lede">Matriz de intensidade: quanto mais intensa a cor, mais central foi a competência no projecto.</p>
+      </div>
+      <div class="heat-card">
+        <div id="heatmap" class="heatmap"></div>
+        <div class="heat-legend small muted">
+          <span>não usado</span>
+          <i style="background:var(--q0)"></i><i style="background:var(--q1)"></i><i style="background:var(--q2)"></i><i style="background:var(--q3)"></i>
+          <span>central</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE: próximos projectos como jobs -->
+    <section id="pipeline" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">03 · SHOW JOBS</p>
+        <h2 data-decode>Na pipeline</h2>
+        <p class="lede">Os próximos projectos do portfólio, por ordem de execução.</p>
+      </div>
+      <ol class="jobs" id="jobs"></ol>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact">
+      <p class="eyebrow mono">04 · EXPORT perfil TO contacto</p>
+      <h2 data-decode>Vamos falar de dados?</h2>
+      <p class="lede">Procuro funções de Data Analyst / BI em banca, seguros, telecomunicações e retalho.</p>
+      <div class="contact-links" id="contact-links"></div>
+      <pre class="mono export-log" id="export-log" aria-hidden="true"></pre>
+    </section>
+  </main>
+
+  <footer class="footer mono small muted">
+    <span>-- fim do resultado · <span id="year"></span></span>
+    <span>(5 linhas afectadas)</span>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
